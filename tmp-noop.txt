@@ -1,0 +1,1 @@
+SELECT ts.create_month_partitions('evt.event', current_date - 31, 3)
