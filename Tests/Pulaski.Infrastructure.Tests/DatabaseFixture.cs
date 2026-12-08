@@ -63,17 +63,17 @@ public sealed class DatabaseFixture : IAsyncLifetime
         await ExecuteAsync(await File.ReadAllTextAsync(Path.Combine(dbDir, "app-role.sql")));
         await ExecuteAsync(await File.ReadAllTextAsync(Path.Combine(dbDir, "report-role.sql")));
         await ExecuteAsync($"GRANT pulaski_app TO {_appLogin}");
-        await ExecuteAsync("SELECT ts.create_month_partitions('evt.event', current_date - 31, 3)");
-        await ExecuteAsync("SELECT ts.create_month_partitions('ts.job_status_change', current_date - 31, 3)");
-        await ExecuteAsync("SELECT ts.create_month_partitions('ts.lot_event', current_date - 31, 3)");
-        await ExecuteAsync("SELECT ts.create_month_partitions('ts.production_count', current_date - 31, 3)");
-        await ExecuteAsync("SELECT ts.create_month_partitions('ts.equipment_state_change', current_date - 31, 3)");
-        await ExecuteAsync("SELECT ts.create_month_partitions('ts.downtime', current_date - 31, 3)");
-        await ExecuteAsync("SELECT ts.create_month_partitions('ts.equipment_alarm', current_date - 31, 3)");
-        await ExecuteAsync("SELECT ts.create_month_partitions('ts.process_value', current_date - 31, 3)");
-        await ExecuteAsync("SELECT ts.create_month_partitions('ts.quality_sample', current_date - 31, 3)");
-        await ExecuteAsync("SELECT ts.create_month_partitions('ts.connection_run', current_date - 31, 3)");
-        await ExecuteAsync("SELECT ts.create_month_partitions('ts.spc_violation', current_date - 31, 3)");
+        await ExecuteAsync("SELECT ts.create_month_partitions('evt.event', DATE '2026-10-01', 4)");
+        await ExecuteAsync("SELECT ts.create_month_partitions('ts.job_status_change', DATE '2026-10-01', 4)");
+        await ExecuteAsync("SELECT ts.create_month_partitions('ts.lot_event', DATE '2026-10-01', 4)");
+        await ExecuteAsync("SELECT ts.create_month_partitions('ts.production_count', DATE '2026-10-01', 4)");
+        await ExecuteAsync("SELECT ts.create_month_partitions('ts.equipment_state_change', DATE '2026-10-01', 4)");
+        await ExecuteAsync("SELECT ts.create_month_partitions('ts.downtime', DATE '2026-10-01', 4)");
+        await ExecuteAsync("SELECT ts.create_month_partitions('ts.equipment_alarm', DATE '2026-10-01', 4)");
+        await ExecuteAsync("SELECT ts.create_month_partitions('ts.process_value', DATE '2026-10-01', 4)");
+        await ExecuteAsync("SELECT ts.create_month_partitions('ts.quality_sample', DATE '2026-10-01', 4)");
+        await ExecuteAsync("SELECT ts.create_month_partitions('ts.connection_run', DATE '2026-10-01', 4)");
+        await ExecuteAsync("SELECT ts.create_month_partitions('ts.spc_violation', DATE '2026-10-01', 4)");
         await ExecuteAsync(await File.ReadAllTextAsync(Path.Combine(dbDir, "seed-reasons.sql")));
 
         UomId = Guid.CreateVersion7();
