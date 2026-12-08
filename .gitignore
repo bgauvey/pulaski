@@ -17,3 +17,8 @@ appsettings.*.local.json
 
 # PowerPoint and Office lock files
 ~$*
+
+
+#ai 
+AGENTS.md
+CLAUDE.md
